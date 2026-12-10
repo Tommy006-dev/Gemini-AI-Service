@@ -108,7 +108,7 @@ async def generate_content(request: KeywordRequest):
                 "meta": {
                     "cache_status": "HIT",
                     "cache_type": "Response Cache (Tiết kiệm 100% API & Token)",
-                    "model": "gemini-3.5-flash-lite",
+                    "model": "gemini-3.6-flash",
                     "latency_ms": latency_ms,
                     "tokens_used": 0,
                     "tokens_saved": saved_tokens,
@@ -157,7 +157,7 @@ async def generate_content(request: KeywordRequest):
             "meta": {
                 "cache_status": "MISS",
                 "cache_type": "Gọi trực tiếp Gemini API (Đã lưu vào Cache cho lần sau)",
-                "model": "gemini-3.5-flash-lite",
+                "model": "gemini-3.6-flash",
                 "latency_ms": latency_ms,
                 "tokens_used": token_usage["total_tokens"],
                 "tokens_saved": 0,
@@ -360,8 +360,8 @@ async def clear_cache():
 
 # ======================= [RATE LIMIT] Đếm RPM / TPM / RPD =======================
 # Gemini tính hạn mức THEO TỪNG MODEL nên ta đếm riêng cho từng model.
-MODEL_TEXT = "gemini-3.5-flash-lite"   # model dùng ở /generate
-MODEL_DOC = "gemini-3.5-flash"         # model dùng ở /generate-from-doc
+MODEL_TEXT = "gemini-3.6-flash"   # model dùng ở /generate
+MODEL_DOC = "gemini-3.6-flash"         # model dùng ở /generate-from-doc
 
 # Hạn mức: SỬA LẠI cho đúng gói của bạn (xem tại AI Studio > Rate limit).
 # Đây chỉ là số mẫu, không phải số chính thức.
